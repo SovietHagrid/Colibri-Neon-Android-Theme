@@ -1,0 +1,30 @@
+# Brouillon de métadonnées pour F-Droid (à proposer en merge request sur
+# https://gitlab.com/fdroid/fdroiddata, fichier metadata/ca.republiquehagridienne.launcher.yml).
+# Non testé avec « fdroid build » : à valider avec `fdroid lint` et `fdroid build` avant de soumettre.
+Categories:
+  - Theming
+  - System
+License: MIT
+AuthorName: Soviet_Hagrid
+WebSite: https://discord.republiquehagridienne.com
+SourceCode: https://github.com/SovietHagrid/Colibri-Neon-Android-Theme
+IssueTracker: https://github.com/SovietHagrid/Colibri-Neon-Android-Theme/issues
+Changelog: https://github.com/SovietHagrid/Colibri-Neon-Android-Theme/releases
+
+AutoName: Colibri Neon
+
+RepoType: git
+Repo: https://github.com/SovietHagrid/Colibri-Neon-Android-Theme.git
+
+Builds:
+  - versionName: 0.2.0
+    versionCode: 2
+    commit: v0.2.0
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 0.2.0
+CurrentVersionCode: 2

@@ -1,0 +1,40 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'ca.republiquehagridienne.launcher'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'ca.republiquehagridienne.launcher'
+        minSdk 23
+        targetSdk 34
+        // À garder synchronisé avec AndroidManifest.xml et tools/build_apk.sh
+        versionCode 2
+        versionName '0.2.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        // Pas de lambdas : le code est écrit en Java 8 « classique ».
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        // QUERY_ALL_PACKAGES est voulu : un launcher doit lister toutes les apps.
+        abortOnError false
+        disable 'QueryAllPackagesPermission'
+    }
+
+    // Les assets (icônes, index, polices) sont déjà dans app/src/main/assets.
+    // Aucune dépendance : le projet n'utilise que le framework Android.
+}
+
+// Aucun bloc "dependencies" volontairement : zéro bibliothèque tierce, zéro pistage.

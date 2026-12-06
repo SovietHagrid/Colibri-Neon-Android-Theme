@@ -1,0 +1,29 @@
+Colibri Neon est un launcher Android au style néon rétro-futuriste, inspiré du thème KDE Plasma « République Hagridienne » : traits de 2 px, ombres dures roses, polices pixel et icônes néon.
+
+<b>Accueil</b>
+• Pages horizontales avec icônes, widgets Android et dossiers
+• Déplacement par appui long, zones RETIRER / DÉSINSTALLER
+• Dock de 4 applications
+
+<b>Bibliothèque d'applications</b>
+• Tiroir paginé avec recherche instantanée, 3 à 6 colonnes
+• Applications masquables, mise à jour automatique à chaque installation
+
+<b>Widgets</b>
+• Horloge avec message du « troubadour » (gardé en cache hors ligne)
+• Panneau d'état et recherche
+• Météo Open-Meteo : ville au choix ou position approximative, prévisions heure par heure
+
+<b>Apparence</b>
+• Fond étoilé animé (étoiles qui scintillent, étoiles filantes), fond fixe pour économiser la batterie, ou image perso
+• Icônes néon ou originales, au choix pour chaque application
+
+<b>Tablettes</b>
+• Mode bureau : bureaux virtuels, barre des tâches, menu démarrer
+
+<b>Vie privée</b>
+Aucune publicité, aucun pistage, aucune bibliothèque tierce. Internet sert uniquement à la météo et au message du troubadour. La position (optionnelle) n'est utilisée que pour la météo, avec des coordonnées arrondies.
+
+Permissions : liste des applications installées (pour la bibliothèque), désinstallation, hébergement de widgets, Internet, position approximative (optionnelle).
+
+Logiciel libre sous licence MIT.

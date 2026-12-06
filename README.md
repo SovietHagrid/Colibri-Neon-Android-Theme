@@ -10,7 +10,7 @@ Palette nuit / cyan / rose / or · polices pixel · fond étoilé animé · mode
 ![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B-ff00cc?style=flat-square)
 ![Java](https://img.shields.io/badge/Java-pur%20framework-ffd700?style=flat-square)
 
-[Discord](https://discord.republiquehagridienne.com) · [Code source](https://github.com/SovietHagrid/RSH-Android-Theme)
+[Discord](https://discord.republiquehagridienne.com) · [Code source](https://github.com/SovietHagrid/Colibri-Neon-Android-Theme)
 
 </div>
 
@@ -77,6 +77,25 @@ L'APK distribué ici est signé avec une clé de débogage. Selon l'appareil, Go
 avertissement à l'installation (combinaison de permissions larges et d'une app installée hors du Play Store).
 Il suffit alors de choisir « Installer quand même ». Tu peux aussi compiler l'APK toi-même avec ta propre clé.
 
+## F-Droid
+
+Le projet est conçu pour être publiable sur F-Droid :
+
+- 100 % logiciel libre : code, icônes et fonds d'écran sous MIT, polices sous SIL OFL 1.1 ; aucune bibliothèque
+  tierce, aucun service de Google, aucun pistage, aucune publicité.
+- Compilation **Gradle** standard (`./gradlew assembleRelease`, ou `gradle assembleRelease`) en plus du script
+  `tools/build_apk.sh`. Le dossier `app/` suit la structure Gradle ; l'application n'a aucune dépendance.
+- Métadonnées de la fiche dans [`fastlane/metadata/android/`](fastlane/metadata/android) (fr-CA et en-US : titre,
+  descriptions, notes de version, icône).
+- Brouillon des métadonnées F-Droid dans [`docs/`](docs/fdroiddata-ca.republiquehagridienne.launcher.yml).
+- Services réseau utilisés : [Open-Meteo](https://open-meteo.com) (météo, sans clé d'API) et un fichier texte
+  hébergé sur republiquehagridienne.com (message du troubadour).
+
+Pour publier une version : mets à jour `versionCode` et `versionName` dans `app/build.gradle`,
+`app/src/main/AndroidManifest.xml` et `tools/build_apk.sh`, ajoute `fastlane/metadata/android/*/changelogs/<versionCode>.txt`,
+puis crée une étiquette Git `vX.Y.Z`. F-Droid signe l'APK avec sa propre clé : la clé de débogage du dépôt ne sert
+qu'aux builds locaux.
+
 ## Comment les icônes sont associées aux apps
 
 1. `package_map.txt` : environ 620 noms de paquets Android courants → icône du pack.
@@ -88,7 +107,14 @@ Pour ajouter une app : éditer `tools/maps_src.txt`, puis `python3 tools/build_m
 
 ## Compiler
 
-Le projet se compile sans Gradle (Debian / Ubuntu) :
+Avec Gradle (JDK 17 et SDK Android 34) :
+
+```sh
+gradle wrapper --gradle-version 8.7   # une seule fois, puis commit du dossier gradle/ et de gradlew
+./gradlew assembleRelease
+```
+
+Sans Gradle (Debian / Ubuntu) :
 
 ```sh
 sudo apt install aapt apksigner zipalign dalvik-exchange android-sdk-platform-23 librsvg2-bin imagemagick

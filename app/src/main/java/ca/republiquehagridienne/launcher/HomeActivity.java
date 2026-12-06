@@ -3789,7 +3789,7 @@ public class HomeActivity extends Activity implements Builtins.Host {
 
         TextView bGit = menuButton("Code source (GitHub)");
         bGit.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { openLink("https://github.com/SovietHagrid/RSH-Android-Theme"); }
+            public void onClick(View v) { openLink("https://github.com/SovietHagrid/Colibri-Neon-Android-Theme"); }
         });
         box.addView(bGit, rowParams(10));
 
