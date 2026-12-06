@@ -1,0 +1,50 @@
+# mot-clé (sous-chaîne du libellé ou du paquet, en minuscules) :: clé1|clé2
+camera|caméra|appareil photo|cámara :: camera-app
+calculator|calculatrice|calculette|calculadora :: calculator
+horloge|alarm|réveil|reveil|chrono|minuteur|timer :: clock
+calendar|calendrier|agenda :: calendar
+contacts|annuaire|repertoire|répertoire :: contacts|accessories-contacts
+dialer|téléphone|telephone|phone|appels :: dialer|phone-app
+sms|mms|messagerie|messages|messenger|messaging :: messages|sms-app
+gallery|galerie|photos|album|images :: photos|image-viewer
+music|musique|lecteur audio|mp3|audio :: audio-player
+video|vidéo|films|movie|cinema|cinéma :: video-player
+browser|navigateur|web :: web-browser|internet-web-browser
+courriel|e-mail|email|mail :: email|accessories-mail
+fichiers|files|file manager|explorer|documents :: file-manager|files
+notes|bloc-notes|notepad|memo|mémo :: notes|accessories-notes
+météo|meteo|weather|forecast :: weather
+maps|cartes|carte|navigation|gps|itinéraire|itineraire :: maps|navigation
+paramètres|parametres|réglages|reglages|settings :: settings
+store|play store|magasin :: app-store|discover
+dictaphone|enregistreur|voice recorder|recorder :: sound-recorder|gnome-sound-recorder
+scanner|numériseur|scan :: document-scanner|gscan2pdf
+pdf :: okular|evince
+vpn :: vpn|protonvpn
+torrent :: torrent-app|ktorrent
+banque|bank|desjardins|credit|crédit :: bank|bank-app
+wallet|portefeuille|paiement|pay :: finance|finance-app
+fitness|sport|workout|running|course|marche|santé|sante|health|pas :: fitness|health
+jeu|jeux|game|games|puzzle|solitaire|sudoku|casino :: games
+podcast|radio :: gpodder|audio-podcast
+actualit|news|rss|journal|presse :: feeds|akregator
+translate|traduc :: translator|google-translate
+dictionnaire|dictionary|dico :: dictionary|goldendict
+livre|book|epub|lecture|reader :: ebook-reader|foliate
+sauvegarde|backup :: backup|deja-dup
+cloud|nuage|drive|disque :: applications-cloud|cloud-app
+capture|screenshot :: screenshot|accessories-screenshot
+terminal|shell|ssh :: terminal|konsole
+remote|distance|bureau à distance :: remote-desktop
+mise à jour|update :: apper
+antivirus|sécurité|securite|security|sûreté :: applications-security|clamtk
+mot de passe|password|coffre :: bitwarden|keepassxc
+chat|discussion|messagerie instantanée :: chat|instant-messaging
+tv|télé|stream|streaming :: video-player
+photo :: photos
+studio|editor|éditeur|editeur :: accessories-text-editor
+développeur|developer|programmation|ide :: applications-programming|applications-ide|code
+éducation|education|apprend|learn|cours|école|ecole :: education-app|applications-education
+shopping|magasin|achat|boutique|courses :: shopping|amazon
+voyage|travel|vol|hotel|hôtel|booking :: applications-geography|maps
+taxi|ride|transport|bus|métro|metro|train|stm|exo :: navigation|maps

@@ -1,0 +1,203 @@
+# Format : clé1|clé2|... :: paquet1 paquet2 ...   (clé = alias du pack ; la première qui existe est retenue)
+# Un paquet finissant par * est un préfixe.
+whatsapp :: com.whatsapp com.whatsapp.w4b com.gbwhatsapp
+telegram :: org.telegram.messenger org.telegram.messenger.web org.telegram.plus org.thunderdog.challegram nekox.messenger it.owlgram.android com.exteragram.messenger
+signal :: org.thoughtcrime.securesms im.molly.app
+facebook :: com.facebook.katana com.facebook.lite com.facebook.mlite
+facebook|chat :: com.facebook.orca
+instagram :: com.instagram.android com.instagram.lite
+threads|instagram :: com.instagram.barcelona
+twitter|x :: com.twitter.android com.twitter.android.lite com.twitter.android.*
+tiktok :: com.zhiliaoapp.musically com.ss.android.ugc.trill com.ss.android.ugc.aweme
+snapchat :: com.snapchat.android
+reddit :: com.reddit.frontpage ml.docilealligator.infinityforreddit com.rubenmayayo.reddit me.edgan.redditslide com.onelouder.baconreader io.syncapps.lemmysync com.andrewshu.android.reddit
+discord :: com.discord com.discord.* dev.vencord.vesktop
+pinterest :: com.pinterest
+tumblr :: com.tumblr
+linkedin :: com.linkedin.android
+skype :: com.skype.raider com.skype.m2
+teams :: com.microsoft.teams
+slack :: com.Slack
+zoom :: us.zoom.videomeetings us.zoom.*
+google-meet|zoom :: com.google.android.apps.tachyon com.google.android.apps.meetings
+element|chat :: im.vector.app io.element.android.x im.vector.app.*
+mastodon :: org.joinmastodon.android com.keylesspalace.tusky org.joinmastodon.android.* net.accelf.yuito social.firefly org.mozilla.social
+bluesky :: xyz.blueskyweb.app
+dating :: com.tinder com.bumble.app com.hinge.app com.okcupid.okcupid com.badoo.mobile
+simplex|chat :: chat.simplex.app
+briar|chat :: org.briarproject.briar.android
+chat|messages :: ch.threema.app com.viber.voip jp.naver.line.android com.kakao.talk com.tencent.mm com.wire com.beeper.android org.session.messenger network.loki.messenger
+firefox :: org.mozilla.firefox org.mozilla.fenix org.mozilla.firefox_beta org.mozilla.fenix.* org.mozilla.focus org.mozilla.klar org.mozilla.rocket io.github.forkmaintainers.iceraven us.spotco.fennec_dos org.mozilla.fennec_fdroid
+chrome|google-chrome :: com.android.chrome com.chrome.beta com.chrome.dev com.chrome.canary
+chromium|chrome :: org.chromium.chrome com.kiwibrowser.browser app.vanadium.browser org.bromite.bromite org.cromite.cromite
+brave :: com.brave.browser com.brave.browser_beta com.brave.browser_nightly com.brave.*
+opera :: com.opera.browser com.opera.browser.beta com.opera.mini.native com.opera.gx com.opera.touch
+edge :: com.microsoft.emmx
+vivaldi :: com.vivaldi.browser com.vivaldi.browser.snapshot
+duckduckgo|web-browser :: com.duckduckgo.mobile.android
+tor-browser|tor :: org.torproject.torbrowser org.torproject.torbrowser_alpha info.guardianproject.orfox
+tor :: org.torproject.android
+librewolf|firefox :: io.gitlab.librewolf-community
+internet-web-browser|web-browser :: com.sec.android.app.sbrowser com.sec.android.app.sbrowser.beta com.android.browser com.yandex.browser com.ecosia.android org.lineageos.jelly com.UCMobile.intl com.mi.globalbrowser mark.via.gp
+gmail|email :: com.google.android.gm
+google-maps|maps :: com.google.android.apps.maps com.google.android.apps.mapslite
+photos|gwenview :: com.google.android.apps.photos com.google.android.apps.photosgo
+google-drive :: com.google.android.apps.docs
+google-docs :: com.google.android.apps.docs.editors.docs
+google-sheets :: com.google.android.apps.docs.editors.sheets
+google-slides :: com.google.android.apps.docs.editors.slides
+google-keep|notes :: com.google.android.keep
+google-calendar|calendar :: com.google.android.calendar
+youtube :: com.google.android.youtube com.google.android.apps.youtube.kids app.revanced.android.youtube com.vanced.android.youtube free.rm.skytube.extra com.github.libretube org.polymorphicshade.tubular
+youtube-music :: com.google.android.apps.youtube.music app.revanced.android.apps.youtube.music com.vanced.android.apps.youtube.music
+google-translate|translator :: com.google.android.apps.translate
+google|google-search|chrome :: com.google.android.googlequicksearchbox
+gemini|google-gemini :: com.google.android.apps.bard
+google-messages|messages :: com.google.android.apps.messaging
+dialer|phone-app :: com.google.android.dialer com.android.dialer com.android.phone org.lineageos.dialer com.simplemobiletools.dialer org.fossify.phone com.samsung.android.dialer com.samsung.android.incallui com.oneplus.dialer com.miui.voip
+contacts|accessories-contacts :: com.google.android.contacts com.android.contacts com.simplemobiletools.contacts.pro org.fossify.contacts com.samsung.android.app.contacts com.samsung.android.contacts
+clock|clock-app :: com.google.android.deskclock com.android.deskclock com.sec.android.app.clockpackage com.simplemobiletools.clock org.fossify.clock com.oneplus.deskclock com.android.alarmclock org.lineageos.clock com.miui.clock
+calculator|calculator :: com.google.android.calculator com.android.calculator2 com.sec.android.app.popupcalculator com.simplemobiletools.calculator org.fossify.calculator com.miui.calculator com.oneplus.calculator org.lineageos.calculator com.oneplus.calculator
+files|file-manager :: com.google.android.apps.nbu.files com.google.android.documentsui com.android.documentsui com.sec.android.app.myfiles com.simplemobiletools.filemanager.pro org.fossify.filemanager com.mi.android.globalFileexplorer com.android.fileexplorer com.oneplus.filemanager com.amaze.filemanager me.zhanghai.android.files
+camera-app :: com.android.camera com.android.camera2 com.google.android.GoogleCamera com.sec.android.app.camera com.simplemobiletools.camera org.fossify.camera org.lineageos.aperture com.oneplus.camera com.oplus.camera com.motorola.camera3 net.sourceforge.opencamera com.mi.android.globalMiCamera
+messages|sms-app :: com.android.mms com.android.messaging com.samsung.android.messaging com.simplemobiletools.smsmessenger org.fossify.messages com.oneplus.mms org.thoughtcrime.smssecure.* com.klinker.android.evolve_sms
+photos|image-viewer :: com.android.gallery3d com.sec.android.gallery3d com.miui.gallery com.simplemobiletools.gallery.pro org.fossify.gallery org.lineageos.glimpse com.oneplus.gallery com.oplus.gallery com.sonyericsson.album com.motorola.cn.gallery com.google.android.apps.photos.*
+calendar|calendar-app :: com.android.calendar com.samsung.android.calendar com.simplemobiletools.calendar.pro org.fossify.calendar com.oneplus.calendar org.withouthat.acalendar at.bitfire.icsdroid
+notes|accessories-notes :: com.samsung.android.app.notes com.miui.notes com.simplemobiletools.notes.pro org.fossify.notes com.oneplus.note org.standardnotes it.feio.android.omninotes com.automattic.simplenote com.microsoft.office.onenote com.evernote.* com.notion.id
+sound-recorder|gnome-sound-recorder :: com.android.soundrecorder com.sec.android.app.voicenote com.simplemobiletools.voicerecorder org.fossify.voicerecorder com.google.android.apps.recorder com.miui.soundrecorder dev.leonlatsch.audiocomprehension
+audio-player|elisa :: com.android.music com.miui.player com.sec.android.app.music org.lineageos.eleven org.oxycblt.auxio com.simplemobiletools.musicplayer org.fossify.musicplayer code.name.monkey.retromusic com.poupa.vinylmusicplayer org.moire.ultrasonic com.maxmpz.audioplayer com.maxmpz.audioplayer.* com.google.android.music com.apple.android.music com.amazon.mp3 com.amazon.mp3.* it.vfsfitvnm.vimusic com.tachibana.downloader.*
+video-player|mpv :: com.google.android.videos com.miui.video com.mxtech.videoplayer.ad com.mxtech.videoplayer.pro com.samsung.android.video org.fossify.video com.brouken.player
+mpv :: is.xyz.mpv
+vlc :: org.videolan.vlc org.videolan.vlc.*
+kodi :: org.xbmc.kodi
+netflix :: com.netflix.mediaclient com.netflix.mediaclient.*
+spotify :: com.spotify.music com.spotify.lite
+deezer :: deezer.android.app
+tidal :: com.aspiro.tidal
+soundcloud|audio-player :: com.soundcloud.android
+newpipe :: org.schabi.newpipe org.polymorphicshade.newpipe org.schabi.newpipe.*
+twitch :: tv.twitch.android.app com.twitch.android.app
+disney-plus :: com.disney.disneyplus com.disney.*
+hbo-max :: com.hbo.hbonow com.wbd.stream com.hbo.*
+prime-video|amazon :: com.amazon.avod.thirdpartyclient
+amazon :: com.amazon.mShop.android.shopping com.amazon.windowshop
+crunchyroll :: com.crunchyroll.crunchyroid
+audible :: com.audible.application
+kindle|ebook-reader :: com.amazon.kindle
+ebook-reader|foliate :: org.readium.r2reader io.github.gitbookapp com.google.android.apps.books org.koreader.launcher com.flyersoft.moonreader com.faultexception.reader org.geometerplus.zlibrary.ui.android com.github.axet.bookreader com.kobobooks.android
+koreader|ebook-reader :: org.koreader.launcher
+jellyfin :: org.jellyfin.mobile org.jellyfin.mobile.* org.jellyfin.androidtv
+emby|jellyfin :: com.plexapp.android tv.emby.embyatv
+gpodder|audio-podcast :: com.google.android.apps.podcasts org.antennapod.AntennaPod de.danoeh.antennapod com.bambuna.podcastaddict au.com.shiftyjelly.pocketcasts fm.player
+feeds|akregator :: com.google.android.apps.magazines com.seazon.feedme net.frju.flym org.yaaic.* com.nononsenseapps.feeder com.nononsenseapps.feeder.* com.nononsenseapps.feeder.play flipboard.app
+termux|terminal :: com.termux com.termux.api com.termux.styling com.termux.widget com.termux.boot com.termux.x11 com.termux.tasker
+terminal|konsole :: org.connectbot com.offsec.nhterm
+rh-store|discover|app-store :: com.android.vending org.fdroid.fdroid com.aurora.store dev.imranr.obtainium com.looker.droidify com.machiav3lli.fdroid com.samsung.android.app.galaxyfinder com.sec.android.app.samsungapps org.fdroid.basic
+github :: com.github.android
+gitlab :: com.gitlab.*
+thunderbird :: org.mozilla.thunderbird org.mozilla.thunderbird.* com.fsck.k9 com.fsck.k9.* net.thunderbird.android net.thunderbird.android.*
+email|accessories-mail :: com.google.android.email com.android.email com.samsung.android.email.provider com.microsoft.office.outlook com.yahoo.mobile.client.android.mail com.my.mail ru.mail.mailapp me.bluemail.mail eu.faircode.email com.mail.mail
+proton-mail|protonmail :: ch.protonmail.android ch.protonmail.android.*
+proton-calendar :: me.proton.android.calendar
+proton-drive :: me.proton.android.drive
+proton-pass|protonpass :: proton.android.pass proton.android.pass.*
+proton-vpn|protonvpn :: ch.protonvpn.android ch.protonvpn.android.*
+tutanota :: de.tutao.tutanota
+fastmail :: com.fastmail.* com.fastmail
+excel|libreoffice-calc :: com.microsoft.office.excel
+word|libreoffice-writer :: com.microsoft.office.word
+libreoffice-impress|libreoffice :: com.microsoft.office.powerpoint
+libreoffice :: com.microsoft.office.officehubrow org.documentfoundation.libreoffice com.collabora.libreoffice
+onedrive :: com.microsoft.skydrive
+dropbox :: com.dropbox.android
+nextcloud :: com.nextcloud.client com.owncloud.android com.nextcloud.talk2 com.nextcloud.notes com.nextcloud.*
+applications-cloud|cloud-app :: io.filen.app nz.mega.android com.box.android com.pcloud.pcloud com.google.android.apps.cloudconsole
+evernote :: com.evernote
+obsidian :: md.obsidian
+joplin|joplin-desktop :: net.cozic.joplin
+logseq :: com.logseq.app
+accessories-todo|errands :: com.todoist com.ticktick.task com.anydo com.microsoft.todos com.google.android.apps.tasks org.tasks com.artemchep.tasks com.automattic.tasks
+bitwarden :: com.x8bit.bitwarden com.bitwarden.* com.x8bit.bitwarden.beta
+aegis|authenticator :: com.beemdevelopment.aegis
+authenticator :: com.google.android.apps.authenticator2 com.azure.authenticator com.yubico.yubioath com.yubico.authenticator
+freeotp :: org.fedorahosted.freeotp
+ente-auth :: io.ente.auth
+keepass :: keepass2android.keepass2android keepass2android.keepass2android_nonet com.kunzisoft.keepass.free com.kunzisoft.keepass.libre org.keepassdroid
+lastpass :: com.lastpass.lpandroid
+1password :: com.onepassword.android com.agilebits.onepassword
+authy :: com.authy.authy
+dashlane :: com.dashlane
+nordvpn :: com.nordvpn.android
+expressvpn :: com.expressvpn.vpn
+cyberghost :: de.mobileconcepts.cyberghost
+vpn|protonvpn :: com.wireguard.android net.mullvad.mullvadvpn com.surfshark.vpnclient.android org.torproject.* de.blinkt.openvpn net.openvpn.openvpn com.privateinternetaccess.android com.tailscale.ipn ch.protonvpn.*
+cloudflare-warp :: com.cloudflare.onedotonedotonedotone
+firewall|firewalld :: eu.faircode.netguard com.celzero.bravedns org.adaway app.intra com.adguard.android com.adguard.android.contentblocker
+syncthing :: com.github.catfriend1.syncthingandroid com.nutomic.syncthingandroid org.syncthing.android
+localsend :: org.localsend.localsend_app
+backup|deja-dup :: com.machiav3lli.backup com.google.android.apps.backup com.samsung.android.scloud
+kdeconnect :: org.kde.kdeconnect_tp
+kde :: org.kde.*
+steam :: com.valvesoftware.android.steam.community
+steam-link :: com.valvesoftware.steamlink
+minecraft :: com.mojang.minecraftpe com.mojang.minecraftedu net.zhuoweizhang.mcpelauncher
+roblox :: com.roblox.client
+epic-games :: com.epicgames.portal com.epicgames.fortnite com.epicgames.launcher
+among-us|games :: com.innersloth.spacemafia
+lichess :: org.lichess.mobileapp
+chess.com|chess :: com.chess
+chess|games :: com.chess.*
+ea-app|games :: com.ea.gp.* com.ea.game.*
+gog :: com.gog.galaxy
+itch :: io.itch.*
+league-of-legends :: com.riotgames.league.wildrift com.riotgames.league.teamfighttactics
+ppssppsdl|games :: org.ppsspp.ppsspp org.ppsspp.ppssppgold
+dolphin-emu :: org.dolphinemu.dolphinemu
+citra :: org.citra.citra_emu org.citra.citra_emu.canary
+lime3ds :: io.github.lime3ds.android
+retroarch :: com.retroarch com.retroarch.aarch64 com.retroarch.ra32 com.swordfish.lemuroid
+duckstation :: com.github.stenzek.duckstation
+scummvm :: org.scummvm.scummvm
+emulationstation|games :: me.magnum.melonds org.mupen64plusae.v3.fzurita com.explusalpha.* org.vita3k.emulator com.dsemu.drastic aenu.aps3e
+games :: com.supercell.* com.king.* com.miHoYo.* com.activision.* com.zynga.* com.rovio.* com.gameloft.* com.halfbrick.* com.imangi.* com.kiloo.* com.mojang.* com.tencent.ig com.garena.* com.nianticlabs.* com.playrix.* com.outfit7.* com.google.android.play.games
+waze :: com.waze
+osmand :: net.osmand net.osmand.plus net.osmand.*
+organicmaps :: app.organicmaps com.mapswithme.maps.pro app.organicmaps.* com.mapswithme.*
+maps|navigation :: com.here.app.maps de.westnordost.streetcomplete com.sygic.aura org.openstreetmap.* app.comaps.fdroid com.google.android.apps.mapslite
+weather :: com.google.android.apps.weather com.samsung.android.weather com.miui.weather2 org.breezyweather com.weather.Weather ca.weather.* com.oneplus.weather
+accuweather :: com.accuweather.android
+kiwix :: org.kiwix.kiwixmobile org.kiwix.kiwixmobile.*
+duolingo :: com.duolingo
+chatgpt :: com.openai.chatgpt
+claude :: com.anthropic.claude
+gemini|google-gemini :: com.google.android.apps.bard
+deepseek :: com.deepseek.chat
+grok :: ai.x.grok
+copilot|bing-chat :: com.microsoft.copilot com.microsoft.bing
+le-chat|lechat :: ai.mistral.chat
+character-ai :: ai.character.app
+huggingface|hugging-face :: co.huggingface.chat_ui_android
+fitness|health :: com.google.android.apps.fitness com.fitbit.FitbitMobile com.garmin.android.apps.connectmobile com.myfitnesspal.android com.strava com.nike.* com.adidas.* com.runtastic.android com.zwift.* com.peloton.* de.tadris.fitness org.secuso.privacyfriendlystepcounter
+health|health-app :: com.samsung.android.shealthmonitor com.huawei.health com.sec.android.app.shealth com.google.android.apps.healthdata
+bank|bank-app :: com.chase.sig.android com.revolut.revolut de.number26.android com.wellsfargo.mobile.android com.paypal.android.p2pmobile com.venmo com.squareup.cash com.wise.android com.transferwise.android com.bankofamerica.digitalwallet ca.desjardins.* com.desjardins.* com.td com.td.* com.rbc.* com.rbc.mobile.android com.bmo.* com.scotiabank.* com.cibc.android.mobi com.nationalbank.* ca.bnc.*
+finance|finance-app :: com.google.android.apps.walletnfc.* com.google.android.apps.nbu.paisa.user com.samsung.android.spay com.mint com.intuit.* com.ynab.* com.monefy.app.lite
+coinbase :: com.coinbase.android
+binance :: com.binance.dev
+exodus :: exodusmovement.exodus
+electrum :: org.electrum.electrum
+ledger :: com.ledger.live
+ebay :: com.ebay.mobile
+etsy :: com.etsy.android
+aliexpress :: com.alibaba.aliexpresshd
+shopping|amazon :: com.einnovation.temu com.zzkko com.contextlogic.wish com.walmart.android com.target.ui com.costco.app.android com.ikea.* com.shopify.* com.canadiantire.* ca.canadiantire.* com.loblaw.* ca.loblaws.*
+maps|navigation :: com.airbnb.android
+accessories-screenshot|screenshot :: com.android.systemui.screenrecord
+kdenlive :: org.kdenlive.*
+krita :: org.krita.*
+obs :: com.obsproject.* com.streamlabs.*
+blender :: org.blender.*
+inkscape :: org.inkscape.*
+gimp :: org.gimp.*
+drawing|krita :: com.simplemobiletools.draw.pro org.fossify.draw com.ibis.paint.* com.ibispaint.x
+settings|systemsettings :: com.android.settings com.samsung.android.settings com.miui.securitycenter com.oneplus.settings
+update|apper :: org.lineageos.updater com.google.android.gms com.google.android.apps.updater
