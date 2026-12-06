@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'ca.republiquehagridienne.launcher'
+    namespace 'com.republiquehagridienne.colibri'
     compileSdk 34
 
     defaultConfig {
-        applicationId 'ca.republiquehagridienne.launcher'
+        applicationId 'com.republiquehagridienne.colibri'
         minSdk 23
         targetSdk 34
         // À garder synchronisé avec AndroidManifest.xml et tools/build_apk.sh

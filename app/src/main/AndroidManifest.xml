@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="ca.republiquehagridienne.launcher"
+    package="com.republiquehagridienne.colibri"
     android:versionCode="2"
     android:versionName="0.2.0">
 
@@ -17,6 +17,8 @@
     <!-- Météo : requêtes Open-Meteo. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- Notification « nouvelle version disponible » (Android 13+, demandée au moment où elle est utile). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:allowBackup="false"

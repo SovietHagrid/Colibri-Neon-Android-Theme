@@ -48,6 +48,13 @@ traits de 2 px, ombres dures roses, polices VT323 / Orbitron / Press Start 2P et
   ressources) ou **PERSO** (image de la galerie). L'animation s'arrête en mode économie d'énergie.
 - Style d'icônes « Néon » (pack du thème) ou « Original », avec changement d'icône app par app.
 
+**Mises à jour**
+- Quand le launcher est ouvert, il vérifie au plus une fois par jour s'il existe une nouvelle *release* sur
+  [GitHub](https://github.com/SovietHagrid/Colibri-Neon-Android-Theme/releases) et envoie une notification. Un appui sur la
+  notification ouvre la page de la publication. Aucune donnée personnelle n'est envoyée (simple requête publique à l'API
+  GitHub). Réglages → « Alerte nouvelle version » (OUI / NON) et « Vérifier les mises à jour ».
+- Pas de service en arrière-plan : la vérification a lieu à l'ouverture du launcher.
+
 **Tablettes**
 - Mode bureau (Réglages → « Mode bureau » : NON / OUI / AUTO) : paysage, grille large, bureaux virtuels, barre des
   tâches avec menu démarrer, apps épinglées, batterie, heure et date.
@@ -67,6 +74,7 @@ traits de 2 px, ombres dures roses, polices VT323 / Orbitron / Press Start 2P et
 | `BIND_APPWIDGET` | héberger les widgets Android |
 | `INTERNET` | météo (Open-Meteo) et message du troubadour |
 | `ACCESS_COARSE_LOCATION` | météo à la position approximative (optionnelle, mode AUTO) |
+| `POST_NOTIFICATIONS` | notification « nouvelle version disponible » (Android 13+, demandée seulement à ce moment-là) |
 
 Aucune donnée n'est collectée ni envoyée à un serveur du projet. La position n'est utilisée que pour demander la
 météo, avec des coordonnées arrondies.
@@ -87,9 +95,11 @@ Le projet est conçu pour être publiable sur F-Droid :
   `tools/build_apk.sh`. Le dossier `app/` suit la structure Gradle ; l'application n'a aucune dépendance.
 - Métadonnées de la fiche dans [`fastlane/metadata/android/`](fastlane/metadata/android) (fr-CA et en-US : titre,
   descriptions, notes de version, icône).
-- Brouillon des métadonnées F-Droid dans [`docs/`](docs/fdroiddata-ca.republiquehagridienne.launcher.yml).
-- Services réseau utilisés : [Open-Meteo](https://open-meteo.com) (météo, sans clé d'API) et un fichier texte
-  hébergé sur republiquehagridienne.com (message du troubadour).
+- Brouillon des métadonnées F-Droid dans [`docs/`](docs/fdroiddata-com.republiquehagridienne.colibri.yml).
+- Services réseau utilisés : [Open-Meteo](https://open-meteo.com) (météo, sans clé d'API), un fichier texte
+  hébergé sur republiquehagridienne.com (message du troubadour) et l'API publique de GitHub (alerte de nouvelle
+  version, désactivable dans les réglages). Si F-Droid préfère qu'une app qu'il distribue ne vérifie pas ses mises à jour
+  elle-même, mets `upd_check` à `false` par défaut dans `Prefs.java`.
 
 Pour publier une version : mets à jour `versionCode` et `versionName` dans `app/build.gradle`,
 `app/src/main/AndroidManifest.xml` et `tools/build_apk.sh`, ajoute `fastlane/metadata/android/*/changelogs/<versionCode>.txt`,
@@ -137,7 +147,7 @@ Test de la logique d'association des icônes (JVM) : voir `tools/test/`.
 ## Structure
 
 ```
-app/src/main/java/ca/republiquehagridienne/launcher/   code (HomeActivity, NeonBackground, Builtins, IconIndex…)
+app/src/main/java/com/republiquehagridienne/colibri/   code (HomeActivity, NeonBackground, Builtins, IconIndex…)
 app/src/main/assets/                                    icônes, index, polices, licences
 app/src/main/res/                                       ressources Android
 tools/                                                  scripts de build et de génération d'icônes
