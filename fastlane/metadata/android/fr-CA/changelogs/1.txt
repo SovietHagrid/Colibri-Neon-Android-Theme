@@ -1,0 +1,7 @@
+• Fond d'écran animé (étoiles qui scintillent, étoiles filantes), fixe ou personnalisé
+• Météo selon la position en temps réel (optionnel)
+• Réorganisation des applications dans les dossiers
+• Message du « troubadour » sur l'horloge, avec cache hors ligne
+• La bibliothèque se met à jour dès qu'une app est installée
+• Liens vers le serveur Discord et le code source dans les réglages
+• Nouveau nom : Colibri Neon

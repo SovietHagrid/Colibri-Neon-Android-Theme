@@ -23,7 +23,7 @@ fi
 # 1. ressources + assets
 aapt package -f -M "$MAIN/AndroidManifest.xml" -S "$MAIN/res" -A "$MAIN/assets" \
   -I "$ANDROID_JAR" -J "$OUT/gen" -F "$OUT/app-unsigned.apk" \
-  --min-sdk-version 23 --target-sdk-version 34 --version-code 2 --version-name 0.2.0
+  --min-sdk-version 23 --target-sdk-version 34 --version-code 1 --version-name 0.1.0
 
 # 2. Java -> bytecode (Java 8, sans lambdas : dx ne les désucre pas)
 find "$MAIN/java" "$OUT/gen" -name '*.java' > "$OUT/sources.txt"
