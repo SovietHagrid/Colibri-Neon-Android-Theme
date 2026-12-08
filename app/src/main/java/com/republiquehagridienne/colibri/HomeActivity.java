@@ -82,6 +82,7 @@ public class HomeActivity extends Activity implements Builtins.Host {
     private NeonBackground bg;
     private int homeCols = 4;
     private boolean desk;
+    private int[] remapFrom; // ancienne grille du bureau {colonnes, rangées} à convertir au démarrage
 
     private Prefs prefs;
     private IconProvider icons;
@@ -216,8 +217,25 @@ public class HomeActivity extends Activity implements Builtins.Host {
         if (desk) {
             // grille du bureau : calculée pour le paysage, quelle que soit l'orientation actuelle
             int wl = Math.max(dm.widthPixels, dm.heightPixels), hl = Math.min(dm.widthPixels, dm.heightPixels);
-            if (prefs.homeCols() == 0) prefs.setHomeCols(Math.max(6, Math.min(14, wl / dp(104))));
-            if (prefs.homeRows() == 0) prefs.setHomeRows(Math.max(3, Math.min(8, (hl - dp(130)) / dp(100))));
+            // grille plus fine (cellules d'environ 80 × 84 dp) : une icône n'occupe plus une énorme case
+            int newC = Math.max(6, Math.min(20, wl / dp(80)));
+            int newR = Math.max(3, Math.min(10, (hl - dp(60)) / dp(84)));
+            if (prefs.deskGrid() < 5) {
+                int oc = prefs.homeCols(), orr = prefs.homeRows();
+                if (oc > 0 && orr > 0 && prefs.homeInitialised()) {
+                    if (newC >= oc && newR >= orr && (newC != oc || newR != orr)) {
+                        remapFrom = new int[]{oc, orr};
+                        prefs.setHomeCols(newC);
+                        prefs.setHomeRows(newR);
+                    }
+                } else {
+                    prefs.setHomeCols(newC);
+                    prefs.setHomeRows(newR);
+                }
+                prefs.setDeskGrid(5);
+            }
+            if (prefs.homeCols() == 0) prefs.setHomeCols(newC);
+            if (prefs.homeRows() == 0) prefs.setHomeRows(newR);
             homeCols = prefs.homeCols();
             homeRows = prefs.homeRows();
             homeIconPx = dp(56);
@@ -267,6 +285,7 @@ public class HomeActivity extends Activity implements Builtins.Host {
         folders = Folder.parseAll(prefs.foldersRaw());
         if (!prefs.homeInitialised()) initHomeDefaults();
         else items = HomeItem.parseAll(prefs.homeItemsRaw());
+        if (remapFrom != null) remapDeskItems(remapFrom[0], remapFrom[1]);
         if (desk && !prefs.deskSized()) shrinkDeskBuiltins();
         buildUi();
         rebuildHome();
@@ -2218,7 +2237,7 @@ public class HomeActivity extends Activity implements Builtins.Host {
             ch = cellLayouts.get(0).cellH();
         } else {
             cw = (Math.max(dm.widthPixels, dm.heightPixels) - dp(16)) / (float) homeCols;
-            ch = (Math.min(dm.widthPixels, dm.heightPixels) - dp(130)) / (float) homeRows;
+            ch = (Math.min(dm.widthPixels, dm.heightPixels) - dp(60)) / (float) homeRows;
         }
         int sx = (int) Math.ceil(dpSize[0] * dm.density / cw);
         int sy = (int) Math.ceil(dpSize[1] * dm.density / ch);
@@ -2231,6 +2250,33 @@ public class HomeActivity extends Activity implements Builtins.Host {
         if (Builtins.WEATHER.equals(name)) return min ? new int[]{300, 150} : new int[]{340, 170};
         if (Builtins.STATUS.equals(name)) return min ? new int[]{220, 110} : new int[]{280, 130};
         return min ? new int[]{200, 44} : new int[]{340, 48}; // recherche
+    }
+
+    /** Mise à jour 0.5.0 : convertit les positions de l'ancienne grille du bureau vers la grille plus fine. */
+    private void remapDeskItems(int oc, int orr) {
+        float kc = homeCols / (float) oc, kr = homeRows / (float) orr;
+        for (int i = 0; i < items.size(); i++) {
+            HomeItem it = items.get(i);
+            if (it.type == HomeItem.BUILTIN && !prefs.deskSized()) {
+                int[] s = builtinSpan(it.data);
+                it.sx = s[0];
+                it.sy = s[1];
+                it.x = Math.min(homeCols - it.sx, Math.round(it.x * kc));
+                it.y = Math.min(homeRows - it.sy, Math.round(it.y * kr));
+            } else if (it.sx == 1 && it.sy == 1) {
+                // icône / dossier / raccourci : reste au centre de son ancienne case
+                it.x = Math.min(homeCols - 1, (int) ((it.x + 0.5f) * kc));
+                it.y = Math.min(homeRows - 1, (int) ((it.y + 0.5f) * kr));
+            } else {
+                it.sx = Math.max(1, Math.min(homeCols, Math.round(it.sx * kc)));
+                it.sy = Math.max(1, Math.min(homeRows, Math.round(it.sy * kr)));
+                it.x = Math.max(0, Math.min(homeCols - it.sx, Math.round(it.x * kc)));
+                it.y = Math.max(0, Math.min(homeRows - it.sy, Math.round(it.y * kr)));
+            }
+        }
+        prefs.setDeskSized(true);
+        prefs.setHomeItemsRaw(HomeItem.serializeAll(items));
+        remapFrom = null;
     }
 
     /** Mise à jour 0.4.0 : les widgets internes du mode bureau qui avaient la grande taille par défaut deviennent compacts. */

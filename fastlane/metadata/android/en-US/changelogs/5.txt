@@ -1,0 +1,2 @@
+- Desktop mode: finer grid (about 80 dp cells), icons are no longer lost in huge cells
+- Items already placed are converted to the new grid automatically

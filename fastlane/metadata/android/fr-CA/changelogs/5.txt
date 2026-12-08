@@ -1,0 +1,2 @@
+• Mode bureau : grille plus fine (cases d'environ 80 dp), les icônes ne sont plus perdues dans de grandes cases
+• Les éléments déjà placés sont convertis automatiquement vers la nouvelle grille
