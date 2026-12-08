@@ -1,0 +1,3 @@
+• Widgets internes (horloge, météo, état, recherche) redimensionnables, avec des tailles par défaut plus compactes en mode bureau
+• L'heure de l'horloge s'adapte à la taille du widget
+• Les widgets du mode bureau déjà en grande taille par défaut sont réduits automatiquement

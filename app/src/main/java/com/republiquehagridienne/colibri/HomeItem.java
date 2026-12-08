@@ -10,6 +10,7 @@ final class HomeItem {
     static final int WIDGET = 1;
     static final int BUILTIN = 2;
     static final int FOLDER = 3;
+    static final int SHORTCUT = 4; // lien web, raccourci d'application ou raccourci épinglé
 
     int type;
     int page, x, y, sx, sy;

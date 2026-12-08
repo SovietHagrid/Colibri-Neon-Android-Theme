@@ -31,6 +31,9 @@ traits de 2 px, ombres dures roses, polices VT323 / Orbitron / Press Start 2P et
   RETIRER / DÉSINSTALLER en haut ; relâcher sans bouger ouvre le menu de l'élément.
 - Appui long sur le vide : ajouter un widget, ajouter ou supprimer une page, verrouiller l'accueil, réglages.
 - Dossiers, partagés entre l'accueil et la bibliothèque, avec réorganisation des apps par glisser-déposer.
+- **Raccourcis** : liens web (« Raccourci web… »), raccourcis d'applications proposés par les apps (appui long sur une
+  icône du tiroir, ou « Raccourci d'application… »), et demandes « Ajouter à l'écran d'accueil » envoyées par d'autres
+  apps (par exemple un dossier d'un explorateur de fichiers). Ils s'affichent dans des tuiles néon.
 
 **Bibliothèque d'applications**
 - Tiroir paginé, recherche instantanée, 3 à 6 colonnes, applications masquables.
@@ -38,7 +41,7 @@ traits de 2 px, ombres dures roses, polices VT323 / Orbitron / Press Start 2P et
 
 **Widgets**
 - Widgets Android (AppWidgetHost, configuration, redimensionnement).
-- Trois widgets internes : **horloge** (avec le message du « troubadour », téléchargé en UTF-8 et gardé en cache
+- Quatre widgets internes, redimensionnables (appui long, puis « Redimensionner… ») : **horloge** (avec le message du « troubadour », téléchargé en UTF-8 et gardé en cache
   hors ligne), **panneau d'état**, **recherche**.
 - **Météo** (Open-Meteo) : ville au choix ou position en temps réel, unités métriques ou impériales, mode avancé
   (vent, rafales, pression), prévisions heure par heure.

@@ -1,0 +1,1 @@
+- Fix: menus and settings now scroll, so every button is reachable (wide screens, desktop mode, landscape)

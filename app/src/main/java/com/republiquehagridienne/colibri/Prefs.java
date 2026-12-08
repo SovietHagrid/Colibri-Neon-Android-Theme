@@ -56,6 +56,8 @@ final class Prefs {
                 .putLong("w_time", 0L).remove("w_cache").remove("w_key").apply();
     }
     boolean weatherAuto() { return sp.getBoolean("w_auto", false); }
+    boolean deskSized() { return sp.getBoolean(ns + "desk_sized", false); }
+    void setDeskSized(boolean b) { sp.edit().putBoolean(ns + "desk_sized", b).apply(); }
     boolean updCheck() { return sp.getBoolean("upd_check", true); }
     void setUpdCheck(boolean b) { sp.edit().putBoolean("upd_check", b).apply(); }
     long updTime() { return sp.getLong("upd_time", 0L); }

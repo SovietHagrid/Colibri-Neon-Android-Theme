@@ -1,7 +1,3 @@
-• Fond d'écran animé (étoiles qui scintillent, étoiles filantes), fixe ou personnalisé
-• Météo selon la position en temps réel (optionnel)
-• Réorganisation des applications dans les dossiers
-• Message du « troubadour » sur l'horloge, avec cache hors ligne
-• La bibliothèque se met à jour dès qu'une app est installée
-• Liens vers le serveur Discord et le code source dans les réglages
-• Nouveau nom : Colibri Neon
+• Raccourcis web sur l'accueil (adresse + nom)
+• Raccourcis d'applications : ceux que les apps proposent (comme dans CX Explorateur), à ajouter depuis le menu d'une app ou depuis « Raccourci d'application… »
+• « Ajouter à l'écran d'accueil » des autres applications est accepté

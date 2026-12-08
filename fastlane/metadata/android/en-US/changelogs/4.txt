@@ -1,0 +1,3 @@
+- Built-in widgets (clock, weather, status, search) are resizable, with more compact defaults in desktop mode
+- The clock text adapts to the widget size
+- Desktop-mode widgets still at the old large default size are shrunk automatically

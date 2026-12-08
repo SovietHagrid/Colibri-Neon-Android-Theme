@@ -186,4 +186,45 @@ final class IconProvider {
         d.draw(c);
         return b;
     }
+
+    /** Tuile néon d'un raccourci : icône d'origine au centre, sinon la première lettre du nom. */
+    Bitmap shortcutTile(Bitmap glyph, String label, int accent) {
+        float k = SIZE / 128f;
+        Bitmap b = Bitmap.createBitmap(SIZE, SIZE, Bitmap.Config.ARGB_8888);
+        Canvas c = new Canvas(b);
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+        RectF sh = new RectF(12 * k, 12 * k, 120 * k, 120 * k);
+        p.setColor(Theme.dark(accent, 0.45f));
+        c.drawRoundRect(sh, 5 * k, 5 * k, p);
+        RectF body = new RectF(6 * k, 6 * k, 114 * k, 114 * k);
+        p.setShader(new LinearGradient(body.left, body.top, body.right, body.bottom,
+                0xFF0A1632, 0xFF140528, Shader.TileMode.CLAMP));
+        c.drawRoundRect(body, 5 * k, 5 * k, p);
+        p.setShader(null);
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(4 * k);
+        p.setColor(accent);
+        c.drawRoundRect(body, 5 * k, 5 * k, p);
+        p.setStyle(Paint.Style.FILL);
+        p.setColor(Theme.withAlpha(0xFFFFFFFF, 190));
+        c.drawRect(97 * k, 15 * k, 100 * k, 18 * k, p);
+        p.setColor(Theme.withAlpha(Theme.CYAN, 190));
+        c.drawRect(96 * k, 95 * k, 98 * k, 97 * k, p);
+        p.setColor(Theme.withAlpha(Theme.GOLD, 190));
+        c.drawRect(14 * k, 58 * k, 16 * k, 60 * k, p);
+        if (glyph != null) {
+            float half = 33 * k;
+            c.drawBitmap(glyph, null, new RectF(60 * k - half, 60 * k - half, 60 * k + half, 60 * k + half), p);
+        } else {
+            String t = label == null || label.trim().length() == 0 ? "?" : label.trim().substring(0, 1).toUpperCase();
+            p.setTypeface(Theme.vt323);
+            p.setTextAlign(Paint.Align.CENTER);
+            p.setTextSize(78 * k);
+            p.setColor(Theme.dark(accent, 0.55f));
+            c.drawText(t, 63 * k, 83 * k, p);
+            p.setColor(accent);
+            c.drawText(t, 60 * k, 80 * k, p);
+        }
+        return b;
+    }
 }

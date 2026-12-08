@@ -11,8 +11,8 @@ android {
         minSdk 23
         targetSdk 34
         // À garder synchronisé avec AndroidManifest.xml et tools/build_apk.sh
-        versionCode 1
-        versionName '0.1.0'
+        versionCode 4
+        versionName '0.4.0'
     }
 
     buildTypes {

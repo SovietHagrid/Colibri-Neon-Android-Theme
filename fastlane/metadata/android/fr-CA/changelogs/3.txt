@@ -1,0 +1,1 @@
+• Correction : les menus et les réglages défilent maintenant, ce qui rend tous les boutons accessibles (écran large, mode bureau, paysage)

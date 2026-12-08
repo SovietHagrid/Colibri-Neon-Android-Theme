@@ -78,12 +78,15 @@ public class HomeActivity extends Activity implements Builtins.Host {
     private static final int REQ_BIND = 101;
     private static final int REQ_CONFIG = 102;
     private static final int REQ_WALL = 103;
+    private static final int REQ_SHORTCUT = 104;
     private NeonBackground bg;
     private int homeCols = 4;
     private boolean desk;
 
     private Prefs prefs;
     private IconProvider icons;
+    private Shortcuts shortcuts;
+    private final java.util.HashMap<String, Bitmap> scIcons = new java.util.HashMap<String, Bitmap>();
     private final Handler ui = new Handler(Looper.getMainLooper());
     private final ExecutorService pool = Executors.newFixedThreadPool(2);
     private AppWidgetManager widgetManager;
@@ -197,6 +200,7 @@ public class HomeActivity extends Activity implements Builtins.Host {
         Theme.init(this);
         prefs = new Prefs(this);
         icons = new IconProvider(this);
+        shortcuts = new Shortcuts(this);
         icons.setPrefs(prefs);
         widgetManager = AppWidgetManager.getInstance(this);
         widgetHost = new AppWidgetHost(this, HOST_ID);
@@ -263,6 +267,7 @@ public class HomeActivity extends Activity implements Builtins.Host {
         folders = Folder.parseAll(prefs.foldersRaw());
         if (!prefs.homeInitialised()) initHomeDefaults();
         else items = HomeItem.parseAll(prefs.homeItemsRaw());
+        if (desk && !prefs.deskSized()) shrinkDeskBuiltins();
         buildUi();
         rebuildHome();
         loadApps();
@@ -334,6 +339,7 @@ public class HomeActivity extends Activity implements Builtins.Host {
         super.onResume();
         checkAppsChanged();
         checkUpdates(false);
+        processPendingShortcuts();
         ui.removeCallbacks(tick);
         tick.run();
         if (prefs.weatherAuto()) refreshLocation(false);
@@ -512,6 +518,7 @@ public class HomeActivity extends Activity implements Builtins.Host {
         closeStartMenu();
         if (drawerOpen) closeDrawer(true);
         else homePager.setCurrentPage(0, true);
+        processPendingShortcuts();
     }
 
     @Override
@@ -1381,8 +1388,10 @@ public class HomeActivity extends Activity implements Builtins.Host {
     private void initHomeDefaults() {
         items = new ArrayList<HomeItem>();
         if (desk) {
-            items.add(new HomeItem(HomeItem.BUILTIN, 0, 0, 0, 4, 2, Builtins.CLOCK));
-            items.add(new HomeItem(HomeItem.BUILTIN, 0, 4, 0, 4, 2, Builtins.WEATHER));
+            int[] cs = builtinSpan(Builtins.CLOCK), ws = builtinSpan(Builtins.WEATHER);
+            items.add(new HomeItem(HomeItem.BUILTIN, 0, 0, 0, cs[0], cs[1], Builtins.CLOCK));
+            items.add(new HomeItem(HomeItem.BUILTIN, 0, Math.min(cs[0], Math.max(0, homeCols - ws[0])), 0, ws[0], ws[1], Builtins.WEATHER));
+            prefs.setDeskSized(true);
             prefs.setHomePages(2);
             saveHome();
             return;
@@ -1473,6 +1482,11 @@ public class HomeActivity extends Activity implements Builtins.Host {
             if (f == null) return null;
             return makeFolderView(f, homeIconPx, it);
         }
+        if (it.type == HomeItem.SHORTCUT) {
+            Shortcuts.Sc sc = shortcuts.get(it.data);
+            if (sc == null) return null;
+            return makeShortcutView(sc, homeIconPx, it);
+        }
         // widget Android
         int id;
         try {
@@ -1537,6 +1551,217 @@ public class HomeActivity extends Activity implements Builtins.Host {
         return cell;
     }
 
+    // ------------------------------------------------------------------ raccourcis (web, apps, épinglés)
+
+    private Bitmap shortcutIcon(Shortcuts.Sc sc) {
+        Bitmap b = scIcons.get(sc.id);
+        if (b == null) {
+            b = icons.shortcutTile(shortcuts.loadIcon(sc.id), sc.label, Theme.ACCENTS[sc.color % Theme.ACCENTS.length]);
+            scIcons.put(sc.id, b);
+        }
+        return b;
+    }
+
+    private View makeShortcutView(final Shortcuts.Sc sc, int iconSize, final HomeItem item) {
+        LinearLayout cell = new LinearLayout(this);
+        cell.setOrientation(LinearLayout.VERTICAL);
+        cell.setGravity(Gravity.CENTER);
+        cell.setBackground(Theme.cell(this));
+        cell.setPadding(dp(2), dp(4), dp(2), dp(2));
+        ImageView iv = new ImageView(this);
+        iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        iv.setImageBitmap(shortcutIcon(sc));
+        cell.addView(iv, new LinearLayout.LayoutParams(iconSize, iconSize));
+        TextView tv = text(sc.label, Theme.vt323, 18, 0xFFFFFFFF);
+        tv.setSingleLine(true);
+        tv.setEllipsize(TextUtils.TruncateAt.END);
+        tv.setGravity(Gravity.CENTER);
+        tv.setShadowLayer(3f, 0, 1f, Theme.BG);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.topMargin = dp(3);
+        tv.setVisibility(prefs.labels() ? View.VISIBLE : View.GONE);
+        cell.addView(tv, lp);
+        cell.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { launchShortcut(sc); }
+        });
+        cell.setOnLongClickListener(new View.OnLongClickListener() {
+            public boolean onLongClick(View v) {
+                beginDrag(item, v);
+                return true;
+            }
+        });
+        return cell;
+    }
+
+    private void launchShortcut(Shortcuts.Sc sc) {
+        try {
+            if (sc.kind == Shortcuts.URL) {
+                Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(sc.payload));
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(i);
+            } else if (sc.kind == Shortcuts.INTENT) {
+                Intent i = Intent.parseUri(sc.payload, 0);
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(i);
+            } else {
+                String[] p = sc.payload.split("\n", 2);
+                if (p.length < 2 || !ShortcutCompat.start(this, p[0], p[1])) {
+                    toast("Raccourci indisponible (l'app l'a peut-être retiré)");
+                }
+            }
+        } catch (Exception ex) {
+            toast("Impossible d'ouvrir ce raccourci");
+        }
+    }
+
+    /** Ajoute un raccourci à l'accueil ; renvoie faux s'il n'y a plus de place. */
+    private boolean placeShortcut(Shortcuts.Sc sc) {
+        if (placeNewItem(new HomeItem(HomeItem.SHORTCUT, 0, 0, 0, 1, 1, sc.id))) return true;
+        shortcuts.remove(sc.id);
+        toast("Accueil plein : impossible d'ajouter le raccourci");
+        return false;
+    }
+
+    /** Place les raccourcis reçus d'autres applications (demandes d'épinglage). */
+    private void processPendingShortcuts() {
+        if (homePager == null || cellLayouts == null || cellLayouts.isEmpty()) return;
+        ArrayList<String> ids = shortcuts.takePending();
+        for (int i = 0; i < ids.size(); i++) {
+            Shortcuts.Sc sc = shortcuts.get(ids.get(i));
+            if (sc != null) placeShortcut(sc);
+        }
+    }
+
+    private EditText shortcutField(String hint) {
+        EditText q = new EditText(this);
+        q.setSingleLine(true);
+        q.setHint(hint);
+        q.setHintTextColor(Theme.DIM);
+        q.setTextColor(Theme.CYAN);
+        q.setTypeface(Theme.vt323);
+        q.setTextSize(TypedValue.COMPLEX_UNIT_SP, 24);
+        q.setBackground(Theme.panel(this, Theme.PANEL_ALT, Theme.CYAN, Theme.PINK, 3));
+        q.setPadding(dp(10), dp(6), dp(13), dp(9));
+        return q;
+    }
+
+    /** Raccourci vers un site web (ouvert dans le navigateur par défaut). */
+    private void showWebShortcutDialog() {
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        final Dialog d = newScrollDialog(box);
+        box.addView(text("★ RACCOURCI WEB", Theme.pixel, 11, Theme.GOLD));
+        final EditText url = shortcutField("> adresse (ex. exemple.com)");
+        url.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_VARIATION_URI);
+        box.addView(url, rowParams(14));
+        final EditText name = shortcutField("> nom affiché");
+        box.addView(name, rowParams(10));
+        TextView ok = menuButton("Ajouter à l'accueil");
+        ok.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                String u = url.getText().toString().trim();
+                if (u.length() == 0) { toast("Entre une adresse"); return; }
+                if (!u.contains("://")) u = "https://" + u;
+                Uri uri = Uri.parse(u);
+                String host = uri.getHost();
+                String scheme = uri.getScheme();
+                if (host == null || host.length() == 0 || scheme == null
+                        || !(scheme.equalsIgnoreCase("http") || scheme.equalsIgnoreCase("https"))) {
+                    toast("Adresse invalide");
+                    return;
+                }
+                String label = name.getText().toString().trim();
+                if (label.length() == 0) label = host.startsWith("www.") ? host.substring(4) : host;
+                d.dismiss();
+                placeShortcut(shortcuts.add(Shortcuts.URL, label, u));
+            }
+        });
+        box.addView(ok, rowParams(14));
+        d.show();
+        sizeDialog(d, 0);
+    }
+
+    /** Liste des raccourcis que les applications installées savent créer (ACTION_CREATE_SHORTCUT). */
+    private void showShortcutPicker() {
+        final PackageManager pm = getPackageManager();
+        final List<ResolveInfo> ris = new ArrayList<ResolveInfo>();
+        try {
+            List<ResolveInfo> all = pm.queryIntentActivities(new Intent(Intent.ACTION_CREATE_SHORTCUT), 0);
+            for (int i = 0; i < all.size(); i++) {
+                if (!all.get(i).activityInfo.packageName.equals(getPackageName())) ris.add(all.get(i));
+            }
+        } catch (RuntimeException ignored) { }
+        if (ris.isEmpty()) {
+            toast("Aucune application n'offre de raccourcis");
+            return;
+        }
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        final Dialog d = newDialog(box);
+        box.addView(text("★ RACCOURCIS D'APPLICATIONS", Theme.pixel, 10, Theme.GOLD));
+        ListView lv = new ListView(this);
+        lv.setDivider(new ColorDrawable(Theme.withAlpha(Theme.CYAN, 60)));
+        lv.setDividerHeight(dp(1));
+        lv.setSelector(new ColorDrawable(Theme.withAlpha(Theme.SELECT, 160)));
+        lv.setAdapter(new BaseAdapter() {
+            public int getCount() { return ris.size(); }
+            public Object getItem(int i) { return ris.get(i); }
+            public long getItemId(int i) { return i; }
+            public View getView(int pos, View convert, ViewGroup parent) {
+                ResolveInfo ri = ris.get(pos);
+                String l = String.valueOf(ri.loadLabel(pm));
+                String a = String.valueOf(ri.activityInfo.applicationInfo.loadLabel(pm));
+                TextView t = text(l.equals(a) ? l : a + " : " + l, Theme.vt323, 24, Theme.TEXT);
+                t.setPadding(dp(4), dp(10), dp(4), dp(10));
+                return t;
+            }
+        });
+        lv.setOnItemClickListener(new android.widget.AdapterView.OnItemClickListener() {
+            public void onItemClick(android.widget.AdapterView<?> p, View v, int pos, long id) {
+                ResolveInfo ri = ris.get(pos);
+                Intent i = new Intent(Intent.ACTION_CREATE_SHORTCUT);
+                i.setClassName(ri.activityInfo.packageName, ri.activityInfo.name);
+                d.dismiss();
+                try {
+                    startActivityForResult(i, REQ_SHORTCUT);
+                } catch (RuntimeException ex) {
+                    toast("Impossible d'ouvrir cette application");
+                }
+            }
+        });
+        box.addView(lv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(320)));
+        d.show();
+        sizeDialog(d, 0);
+    }
+
+    /** Résultat d'une application qui vient de créer un raccourci (ancienne méthode, toujours très répandue). */
+    private void handleCreatedShortcut(Intent data) {
+        Intent target = data.getParcelableExtra(Intent.EXTRA_SHORTCUT_INTENT);
+        if (target == null) {
+            toast("Raccourci non créé");
+            return;
+        }
+        String name = data.getStringExtra(Intent.EXTRA_SHORTCUT_NAME);
+        Bitmap icon = null;
+        Object raw = data.getParcelableExtra(Intent.EXTRA_SHORTCUT_ICON);
+        if (raw instanceof Bitmap) {
+            icon = (Bitmap) raw;
+        } else {
+            Intent.ShortcutIconResource res = data.getParcelableExtra(Intent.EXTRA_SHORTCUT_ICON_RESOURCE);
+            if (res != null) {
+                try {
+                    android.content.res.Resources r = getPackageManager().getResourcesForApplication(res.packageName);
+                    int id = r.getIdentifier(res.resourceName, null, null);
+                    if (id != 0) icon = ShortcutCompat.toBitmap(r.getDrawable(id));
+                } catch (Exception ignored) { }
+            }
+        }
+        Shortcuts.Sc sc = shortcuts.add(Shortcuts.INTENT, name, target.toUri(0));
+        shortcuts.saveIcon(sc.id, icon);
+        placeShortcut(sc);
+    }
+
     private void attachItem(HomeItem it) {
         if (it.view == null) it.view = createItemView(it);
         if (it.view == null) return;
@@ -1599,6 +1824,10 @@ public class HomeActivity extends Activity implements Builtins.Host {
         }
         if (it.type == HomeItem.WIDGET) {
             try { widgetHost.deleteAppWidgetId(Integer.parseInt(it.data)); } catch (RuntimeException ignored) { }
+        }
+        if (it.type == HomeItem.SHORTCUT) {
+            shortcuts.remove(it.data);
+            scIcons.remove(it.data);
         }
         it.view = null;
         saveHome();
@@ -1910,7 +2139,7 @@ public class HomeActivity extends Activity implements Builtins.Host {
     private void showEditMenu() {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
-        final Dialog d = newDialog(box);
+        final Dialog d = newScrollDialog(box);
         box.addView(text("★ ACCUEIL", Theme.pixel, 11, Theme.GOLD));
 
         if (!prefs.lockHome()) {
@@ -1919,6 +2148,18 @@ public class HomeActivity extends Activity implements Builtins.Host {
                 public void onClick(View v) { d.dismiss(); showWidgetPicker(); }
             });
             box.addView(bw, rowParams(14));
+
+            TextView bsw = menuButton("Raccourci web…");
+            bsw.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { d.dismiss(); showWebShortcutDialog(); }
+            });
+            box.addView(bsw, rowParams(10));
+
+            TextView bsa = menuButton("Raccourci d'application…");
+            bsa.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { d.dismiss(); showShortcutPicker(); }
+            });
+            box.addView(bsa, rowParams(10));
 
             TextView bf = menuButton("Nouveau dossier…");
             bf.setOnClickListener(new View.OnClickListener() {
@@ -1966,6 +2207,47 @@ public class HomeActivity extends Activity implements Builtins.Host {
         AppWidgetProviderInfo info;
     }
 
+    /** Taille par défaut (en cellules) d'un widget interne. En mode bureau, elle est calculée en dp pour rester compacte. */
+    private int[] builtinSpan(String name) {
+        if (!desk) return Builtins.span(name);
+        int[] dpSize = builtinDp(name, false);
+        DisplayMetrics dm = getResources().getDisplayMetrics();
+        float cw, ch;
+        if (!cellLayouts.isEmpty() && cellLayouts.get(0).cellW() > 0) {
+            cw = cellLayouts.get(0).cellW();
+            ch = cellLayouts.get(0).cellH();
+        } else {
+            cw = (Math.max(dm.widthPixels, dm.heightPixels) - dp(16)) / (float) homeCols;
+            ch = (Math.min(dm.widthPixels, dm.heightPixels) - dp(130)) / (float) homeRows;
+        }
+        int sx = (int) Math.ceil(dpSize[0] * dm.density / cw);
+        int sy = (int) Math.ceil(dpSize[1] * dm.density / ch);
+        return new int[]{Math.max(1, Math.min(homeCols, sx)), Math.max(1, Math.min(homeRows, sy))};
+    }
+
+    /** Taille souhaitée (min = false) ou minimale (min = true) d'un widget interne, en dp. */
+    private static int[] builtinDp(String name, boolean min) {
+        if (Builtins.CLOCK.equals(name)) return min ? new int[]{200, 110} : new int[]{300, 150};
+        if (Builtins.WEATHER.equals(name)) return min ? new int[]{300, 150} : new int[]{340, 170};
+        if (Builtins.STATUS.equals(name)) return min ? new int[]{220, 110} : new int[]{280, 130};
+        return min ? new int[]{200, 44} : new int[]{340, 48}; // recherche
+    }
+
+    /** Mise à jour 0.4.0 : les widgets internes du mode bureau qui avaient la grande taille par défaut deviennent compacts. */
+    private void shrinkDeskBuiltins() {
+        for (int i = 0; i < items.size(); i++) {
+            HomeItem it = items.get(i);
+            if (it.type == HomeItem.BUILTIN && it.sx == 4 && it.sy == 2
+                    && (Builtins.CLOCK.equals(it.data) || Builtins.WEATHER.equals(it.data) || Builtins.STATUS.equals(it.data))) {
+                int[] s = builtinSpan(it.data);
+                it.sx = s[0];
+                it.sy = s[1];
+            }
+        }
+        prefs.setDeskSized(true);
+        prefs.setHomeItemsRaw(HomeItem.serializeAll(items));
+    }
+
     private float cellWpx() {
         if (!cellLayouts.isEmpty() && cellLayouts.get(0).cellW() > 0) return cellLayouts.get(0).cellW();
         return (getResources().getDisplayMetrics().widthPixels - dp(16)) / (float) homeCols;
@@ -1988,7 +2270,7 @@ public class HomeActivity extends Activity implements Builtins.Host {
         for (int i = 0; i < names.length; i++) {
             PickerEntry pe = new PickerEntry();
             pe.title = Builtins.title(names[i]);
-            int[] s = Builtins.span(names[i]);
+            int[] s = builtinSpan(names[i]);
             pe.sub = "Colibri Neon · " + s[0] + "×" + s[1];
             pe.builtin = names[i];
             list.add(pe);
@@ -2102,7 +2384,7 @@ public class HomeActivity extends Activity implements Builtins.Host {
     }
 
     private void addBuiltin(String name) {
-        int[] s = Builtins.span(name);
+        int[] s = builtinSpan(name);
         if (!placeNewItem(new HomeItem(HomeItem.BUILTIN, 0, 0, 0, s[0], s[1], name))) {
             toast("Plus de place sur l'accueil");
         }
@@ -2181,6 +2463,8 @@ public class HomeActivity extends Activity implements Builtins.Host {
         } else if (req == REQ_CONFIG) {
             if (result == RESULT_OK) placePendingWidget();
             else cancelPendingWidget();
+        } else if (req == REQ_SHORTCUT) {
+            if (result == RESULT_OK && data != null) handleCreatedShortcut(data);
         } else if (req == REQ_WALL) {
             if (result == RESULT_OK && data != null && data.getData() != null) importWallpaper(data.getData());
         }
@@ -2269,21 +2553,33 @@ public class HomeActivity extends Activity implements Builtins.Host {
     }
 
     private void showResizeDialog(final HomeItem it) {
-        AppWidgetProviderInfo info = null;
-        try { info = widgetManager.getAppWidgetInfo(Integer.parseInt(it.data)); } catch (RuntimeException ignored) { }
-        if (info == null || info.resizeMode == 0) {
-            toast("Ce widget n'est pas redimensionnable");
-            return;
+        final boolean horiz, vert;
+        final int minX, minY;
+        if (it.type == HomeItem.BUILTIN) {
+            // widgets internes : toujours redimensionnables, avec une taille minimale qui garde le contenu lisible
+            int[] md = builtinDp(it.data, true);
+            float dens = getResources().getDisplayMetrics().density;
+            horiz = true;
+            vert = true;
+            minX = Math.max(1, Math.min(it.sx, (int) Math.ceil(md[0] * dens / cellWpx())));
+            minY = Math.max(1, Math.min(it.sy, (int) Math.ceil(md[1] * dens / cellHpx())));
+        } else {
+            AppWidgetProviderInfo info = null;
+            try { info = widgetManager.getAppWidgetInfo(Integer.parseInt(it.data)); } catch (RuntimeException ignored) { }
+            if (info == null || info.resizeMode == 0) {
+                toast("Ce widget n'est pas redimensionnable");
+                return;
+            }
+            horiz = (info.resizeMode & AppWidgetProviderInfo.RESIZE_HORIZONTAL) != 0;
+            vert = (info.resizeMode & AppWidgetProviderInfo.RESIZE_VERTICAL) != 0;
+            minX = horiz ? Math.max(1, Math.min(homeCols, (int) Math.ceil(info.minResizeWidth / cellWpx()))) : it.sx;
+            minY = vert ? Math.max(1, Math.min(homeRows, (int) Math.ceil(info.minResizeHeight / cellHpx()))) : it.sy;
         }
-        final boolean horiz = (info.resizeMode & AppWidgetProviderInfo.RESIZE_HORIZONTAL) != 0;
-        final boolean vert = (info.resizeMode & AppWidgetProviderInfo.RESIZE_VERTICAL) != 0;
-        final int minX = horiz ? Math.max(1, Math.min(homeCols, (int) Math.ceil(info.minResizeWidth / cellWpx()))) : it.sx;
-        final int minY = vert ? Math.max(1, Math.min(homeRows, (int) Math.ceil(info.minResizeHeight / cellHpx()))) : it.sy;
         final int[] cur = {it.sx, it.sy};
 
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
-        final Dialog d = newDialog(box);
+        final Dialog d = newScrollDialog(box);
         box.addView(text("★ TAILLE", Theme.pixel, 11, Theme.GOLD));
         final TextView sizeView = text(cur[0] + " × " + cur[1], Theme.vt323, 34, Theme.CYAN);
         sizeView.setGravity(Gravity.CENTER);
@@ -2860,7 +3156,7 @@ public class HomeActivity extends Activity implements Builtins.Host {
     private void promptName(String title, String initial, final NameCallback cb) {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
-        final Dialog d = newDialog(box);
+        final Dialog d = newScrollDialog(box);
         box.addView(text(title, Theme.pixel, 10, Theme.GOLD));
         final EditText in = new EditText(this);
         in.setSingleLine(true);
@@ -2983,7 +3279,7 @@ public class HomeActivity extends Activity implements Builtins.Host {
     private void showFolderMenu(final Folder f) {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
-        final Dialog d = newDialog(box);
+        final Dialog d = newScrollDialog(box);
         TextView t = text(f.name, Theme.vt323, 28, Theme.GOLD);
         t.setSingleLine(true);
         t.setEllipsize(TextUtils.TruncateAt.END);
@@ -3542,6 +3838,33 @@ public class HomeActivity extends Activity implements Builtins.Host {
         head.addView(names, np);
         box.addView(head);
 
+        // raccourcis proposés par l'application (comme l'appui long dans les autres launchers)
+        final ArrayList<ShortcutCompat.Info> scs = ShortcutCompat.list(this, e.pkg);
+        for (int k = 0; k < scs.size() && k < 6; k++) {
+            final ShortcutCompat.Info si = scs.get(k);
+            TextView bs = menuButton("› " + si.label);
+            bs.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    d.dismiss();
+                    if (!ShortcutCompat.start(HomeActivity.this, si.pkg, si.id)) toast("Raccourci indisponible");
+                }
+            });
+            bs.setOnLongClickListener(new View.OnLongClickListener() {
+                public boolean onLongClick(View v) {
+                    d.dismiss();
+                    if (prefs.lockHome()) { toast("Accueil verrouillé"); return true; }
+                    Shortcuts.Sc sc = shortcuts.add(Shortcuts.PIN, si.label, si.pkg + "\n" + si.id);
+                    shortcuts.saveIcon(sc.id, ShortcutCompat.icon(HomeActivity.this, si));
+                    placeShortcut(sc);
+                    return true;
+                }
+            });
+            box.addView(bs, rowParams(k == 0 ? 12 : 6));
+        }
+        if (!scs.isEmpty()) {
+            box.addView(text("Appui long sur un raccourci : l'ajouter à l'accueil", Theme.vt323, 16, Theme.DIM), rowParams(4));
+        }
+
         final HomeItem onHome = fromHome != null ? fromHome : homeItemForApp(e);
         if (onHome != null) {
             TextView bRem = menuButton("Retirer de l'accueil");
@@ -3660,16 +3983,49 @@ public class HomeActivity extends Activity implements Builtins.Host {
             if (f != null) showFolderMenu(f);
             return;
         }
+        if (it.type == HomeItem.SHORTCUT) {
+            final Shortcuts.Sc sc = shortcuts.get(it.data);
+            if (sc == null) { removeItem(it); return; }
+            LinearLayout sbox = new LinearLayout(this);
+            sbox.setOrientation(LinearLayout.VERTICAL);
+            final Dialog sd = newScrollDialog(sbox);
+            TextView st = text(sc.label, Theme.vt323, 28, Theme.GOLD);
+            st.setSingleLine(true);
+            st.setEllipsize(TextUtils.TruncateAt.END);
+            sbox.addView(st);
+            TextView sp = text(sc.kind == Shortcuts.URL ? sc.payload : "Raccourci d'application", Theme.vt323, 17, Theme.DIM);
+            sp.setSingleLine(true);
+            sp.setEllipsize(TextUtils.TruncateAt.MIDDLE);
+            sbox.addView(sp);
+            TextView so = menuButton("Ouvrir");
+            so.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) { sd.dismiss(); launchShortcut(sc); }
+            });
+            sbox.addView(so, rowParams(14));
+            TextView sr = menuButton("Retirer de l'accueil");
+            sr.setTextColor(Theme.RED);
+            sr.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    sd.dismiss();
+                    if (prefs.lockHome()) toast("Accueil verrouillé");
+                    else removeItem(it);
+                }
+            });
+            sbox.addView(sr, rowParams(10));
+            sd.show();
+            sizeDialog(sd, 0);
+            return;
+        }
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
-        final Dialog d = newDialog(box);
+        final Dialog d = newScrollDialog(box);
         String title = it.type == HomeItem.BUILTIN ? Builtins.title(it.data) : "Widget";
         TextView t = text(title, Theme.vt323, 28, Theme.GOLD);
         t.setSingleLine(true);
         t.setEllipsize(TextUtils.TruncateAt.END);
         box.addView(t);
 
-        if (it.type == HomeItem.WIDGET && !prefs.lockHome()) {
+        if ((it.type == HomeItem.WIDGET || it.type == HomeItem.BUILTIN) && !prefs.lockHome()) {
             TextView bs = menuButton("Redimensionner…");
             bs.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) { d.dismiss(); showResizeDialog(it); }
@@ -3685,7 +4041,7 @@ public class HomeActivity extends Activity implements Builtins.Host {
                 else removeItem(it);
             }
         });
-        box.addView(br, rowParams(it.type == HomeItem.WIDGET && !prefs.lockHome() ? 10 : 14));
+        box.addView(br, rowParams((it.type == HomeItem.WIDGET || it.type == HomeItem.BUILTIN) && !prefs.lockHome() ? 10 : 14));
         d.show();
         sizeDialog(d, 0);
     }
@@ -3713,7 +4069,7 @@ public class HomeActivity extends Activity implements Builtins.Host {
     private void showSettings() {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
-        final Dialog d = newDialog(box);
+        final Dialog d = newScrollDialog(box);
         box.addView(text("★ RÉGLAGES", Theme.pixel, 11, Theme.GOLD));
 
         LinearLayout stepper = new LinearLayout(this);

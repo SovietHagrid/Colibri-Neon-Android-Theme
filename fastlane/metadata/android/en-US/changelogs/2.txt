@@ -1,7 +1,3 @@
-- Animated wallpaper (twinkling and shooting stars), static or custom image
-- Weather from live location (optional)
-- Reorder apps inside folders
-- "Troubadour" message on the clock widget, with offline cache
-- The app library updates as soon as an app is installed
-- Links to the Discord server and source code in settings
-- New name: Colibri Neon
+- Web shortcuts on the home screen (address + name)
+- App shortcuts: the ones apps offer (like in CX File Explorer), from an app's menu or from "App shortcut…"
+- "Add to home screen" requests from other apps are accepted

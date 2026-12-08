@@ -107,6 +107,20 @@ final class Builtins {
             update();
         }
 
+        /** Adapte les textes à la taille du widget (redimensionnable) : l'heure suit la plus petite dimension. */
+        @Override
+        protected void onSizeChanged(int w, int h, int ow, int oh) {
+            super.onSizeChanged(w, h, ow, oh);
+            if (w <= 0 || h <= 0) return;
+            float dens = getResources().getDisplayMetrics().density;
+            float wdp = w / dens, hdp = h / dens;
+            float s = Math.max(34f, Math.min(110f, Math.min(hdp * 0.46f, wdp / 2.5f)));
+            time.setTextSize(TypedValue.COMPLEX_UNIT_SP, s);
+            date.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(10f, Math.min(18f, s * 0.17f)));
+            tag.setTextSize(TypedValue.COMPLEX_UNIT_SP, Math.max(14f, Math.min(26f, s * 0.28f)));
+            tag.setVisibility(hdp < 120f ? View.GONE : View.VISIBLE);
+        }
+
         private static String cachedMessage(Context c) {
             String m = c.getSharedPreferences("rh_launcher", Context.MODE_PRIVATE).getString("troubadour2", null);
             return (m == null || m.length() == 0) ? DEFAULT_MSG : m;
